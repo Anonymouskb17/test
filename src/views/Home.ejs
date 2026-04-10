@@ -1,0 +1,60 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/HomeStyle.css">
+</head>
+<body>
+    <!-- <%= JSON.stringify(lres)  %> -->
+    <div class="topnav">
+        <a class="active" href="/">Home</a>
+        <a href="/create">News</a>
+    </div>
+
+    <div>
+        <table style="padding: 30px;">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>City</th>
+                <th>Action</th>
+            </tr>
+            <% lres.forEach(function(us){  %>
+                 <tr>
+                <td><%= us.id %></td>
+                <td><%= us.name %></td>
+                <td><%= us.email %></td>
+                <td><%= us.city %></td>
+                <td>
+
+                <a href="/updateId/<%= us.id %>">Sua</a>
+                <button>Xoa</button>
+            </td>
+                
+            </tr>
+             <% }) %>
+           
+           
+            <tr></tr>
+            <tr></tr>
+            
+        </table>
+    </div>
+    <!-- <form action="/createU" method="post">
+        <fieldset>
+            <legend>Personalia:</legend>
+            <label for="fname">Name:</label>
+            <input type="text" id="fname" name="fname"><br><br>
+            <label for="lname">Email:</label>
+            <input type="text" id="lname" name="email"><br><br>
+            <label for="email">City:</label>
+            <input type="text" id="email" name="city"><br><br>
+            
+            
+        </fieldset>
+    <button> Save</button>
+    </form> -->
+</body>
+</html>
